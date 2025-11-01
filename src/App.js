@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import MultiplayerGame from './MultiplayerGame';
 
 function Square({ value, onSquareClick }) {
   return (
@@ -52,7 +53,7 @@ function Board({ xIsNext, squares, onPlay }) {
   );
 }
 
-export default function Game() {
+function LocalGame() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
   const xIsNext = currentMove % 2 === 0;
@@ -91,6 +92,60 @@ export default function Game() {
         <ol>{moves}</ol>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  const [gameMode, setGameMode] = useState(null);
+
+  if (!gameMode) {
+    return (
+      <div className="game">
+        <div className="game-board">
+          <h1>ARSW- Parcial Tic-Tac-Toe</h1>
+          <div className="mode-selection">
+            <button 
+              className="mode-btn multiplayer-btn"
+              onClick={() => setGameMode('multiplayer')}
+            >
+              Multijugador
+            </button>
+            <button 
+              className="mode-btn local-btn"
+              onClick={() => setGameMode('local')}
+            >
+              Solo
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (gameMode === 'multiplayer') {
+    return (
+      <>
+        <button 
+          className="back-btn"
+          onClick={() => setGameMode(null)}
+        >
+          ← Back to Menu
+        </button>
+        <MultiplayerGame />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <button 
+        className="back-btn"
+        onClick={() => setGameMode(null)}
+      >
+        ← Back to Menu
+      </button>
+      <LocalGame />
+    </>
   );
 }
 
