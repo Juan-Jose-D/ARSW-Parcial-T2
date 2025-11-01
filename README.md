@@ -14,7 +14,7 @@ Si le damos a solo aparece el juego base que ya teniamos:
 
 ![alt text](/img/image-1.png)
 
-El modo solitario permite devolvernos en las jugadas, esto se logra haciendo que los movimientos no sobreescriban nuestro tablero de triqui actual, sino que se crea una copia del array y en esa copia se realiza el nuevo movimiento.
+El modo solitario permite devolvernos en las jugadas, esto se logra haciendo que los movimientos no sobreescriban nuestro tablero de triqui actual, sino que se crea una copia del array y en esa copia se realiza el nuevo movimiento, además se tiene un arreglo de historial.
 
 ![alt text](/img/image-3.png)
 
@@ -83,7 +83,7 @@ En el nuevo juego hubo un empate:
 
 ## Ejecutación local
 
-Para correr nuestro juego en local debemos hacer lo siguiente:
+Para correr el juego en local debe hacer lo siguiente:
 
 Tener localmente el repositorio del cliente y del servidor:
 
