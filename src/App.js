@@ -53,6 +53,8 @@ function Board({ xIsNext, squares, onPlay }) {
   );
 }
 
+
+// Juego de un solo jugador
 function LocalGame() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
@@ -95,6 +97,7 @@ function LocalGame() {
   );
 }
 
+// Menú de opciones de juego
 export default function App() {
   const [gameMode, setGameMode] = useState(null);
 
